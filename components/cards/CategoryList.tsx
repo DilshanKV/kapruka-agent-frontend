@@ -18,7 +18,7 @@ export default function CategoryList({
           key={cat.url}
           type="button"
           onClick={() => sendMessage(`Show me ${cat.name}`)}
-          className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-emerald-900/30 dark:hover:text-emerald-300"
+          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-300"
         >
           {cat.name}
         </button>

@@ -28,7 +28,7 @@ export default function ProductDetail({
   const price = selectedVariant?.price ?? item.price;
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 sm:flex-row">
+    <div className="flex flex-col gap-4 sm:flex-row">
       {/* Gallery */}
       <div className="flex flex-col gap-2 sm:w-56 sm:shrink-0">
         <ProductImage
@@ -45,7 +45,7 @@ export default function ProductDetail({
                 onClick={() => setActive(i)}
                 className={`h-14 w-14 shrink-0 overflow-hidden rounded-md border-2 ${
                   i === active
-                    ? "border-emerald-600"
+                    ? "border-cyan-400"
                     : "border-transparent opacity-70"
                 }`}
               >
@@ -63,15 +63,13 @@ export default function ProductDetail({
       {/* Details */}
       <div className="flex flex-1 flex-col gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-            {item.name}
-          </h3>
+          <h3 className="text-lg font-semibold text-zinc-100">{item.name}</h3>
           {item.url && (
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+              className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:underline"
             >
               View on Kapruka
               <ExternalLink className="h-3 w-3" />
@@ -81,12 +79,12 @@ export default function ProductDetail({
 
         <div className="flex items-baseline gap-2">
           {price && (
-            <span className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
+            <span className="text-glow-cyan text-xl font-bold">
               {formatMoney(price)}
             </span>
           )}
           {item.compare_at_price && (
-            <span className="text-sm text-zinc-400 line-through">
+            <span className="text-sm text-zinc-500 line-through">
               {formatMoney(item.compare_at_price)}
             </span>
           )}
@@ -94,7 +92,7 @@ export default function ProductDetail({
         </div>
 
         {item.description && (
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <p className="text-sm leading-relaxed text-zinc-400">
             {item.description}
           </p>
         )}
@@ -110,8 +108,8 @@ export default function ProductDetail({
                 disabled={!v.in_stock}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                   v.id === variantId
-                    ? "border-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
-                    : "border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    ? "border-cyan-400/60 bg-cyan-400/10 text-cyan-300"
+                    : "border-white/10 text-zinc-300 hover:bg-white/5"
                 }`}
               >
                 {v.name}
@@ -124,7 +122,7 @@ export default function ProductDetail({
           type="button"
           disabled={!item.in_stock}
           onClick={onAdd}
-          className="mt-1 inline-flex w-fit items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-500 dark:disabled:bg-zinc-700"
+          className="mt-1 inline-flex w-fit items-center gap-2 rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-4 py-2 text-sm font-medium text-[#05070e] shadow-[0_0_16px_-4px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
         >
           {added ? (
             <>

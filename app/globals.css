@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Force class-based dark mode (the app commits to a dark neon theme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -97,14 +100,77 @@ body {
   margin: 0.75rem 0 0.35rem;
 }
 .md code {
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.1);
   padding: 0.1rem 0.3rem;
   border-radius: 0.25rem;
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.85em;
 }
-@media (prefers-color-scheme: dark) {
-  .md code {
-    background: rgba(255, 255, 255, 0.1);
-  }
+
+/* ── Futuristic HUD theme ─────────────────────────────────────────── */
+
+/* App background: deep space + cyan/violet glows + faint dot grid. */
+.hud-bg {
+  background-color: #05070e;
+  background-image:
+    radial-gradient(1100px 550px at 82% -8%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(850px 520px at 6% 108%, rgba(168, 85, 247, 0.14), transparent 60%),
+    radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Translucent glass panel (bubbles, cards). */
+.hud-panel {
+  background: rgba(9, 14, 24, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* Opaque surface for overlays (modals, drawer) — no bleed-through. */
+.hud-surface {
+  background-color: #0a0e17;
+}
+
+/* Neon frames (border + outer glow). */
+.glow-cyan {
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  box-shadow:
+    0 0 18px -6px rgba(34, 211, 238, 0.6),
+    inset 0 0 22px -16px rgba(34, 211, 238, 0.5);
+}
+.glow-violet {
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 18px -6px rgba(168, 85, 247, 0.65);
+}
+.glow-emerald {
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  box-shadow: 0 0 18px -6px rgba(45, 212, 191, 0.6);
+}
+
+/* Glowing neon text (headings/prices). */
+.text-glow-cyan {
+  color: #67e8f9;
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.6);
+}
+
+/* Form fields on the dark theme. */
+.hud-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #f4f4f5;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.hud-input::placeholder {
+  color: #52525b;
+}
+.hud-input:focus {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 0 16px -6px rgba(34, 211, 238, 0.6);
+}
+.hud-input option {
+  background: #0a0e17;
 }

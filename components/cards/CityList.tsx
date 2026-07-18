@@ -19,12 +19,12 @@ export default function CityList({
           key={city.name}
           type="button"
           onClick={() => sendMessage(`Deliver to ${city.name}`)}
-          className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-left text-sm text-zinc-700 transition-colors hover:border-emerald-500 hover:bg-emerald-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-emerald-900/30"
+          className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-sm text-zinc-300 transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10"
         >
-          <MapPin className="h-4 w-4 shrink-0 text-emerald-600" />
+          <MapPin className="h-4 w-4 shrink-0 text-cyan-400" />
           <span className="font-medium">{city.name}</span>
           {city.aliases.length > 0 && (
-            <span className="text-xs text-zinc-400">
+            <span className="text-xs text-zinc-500">
               ({city.aliases.join(", ")})
             </span>
           )}

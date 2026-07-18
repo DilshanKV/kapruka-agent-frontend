@@ -62,9 +62,8 @@ function todayISO(): string {
   return local.toISOString().slice(0, 10);
 }
 
-const labelCls = "text-xs font-medium text-zinc-600 dark:text-zinc-300";
-const inputCls =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100";
+const labelCls = "text-xs font-medium text-zinc-400";
+const inputCls = "hud-input";
 
 export default function OrderFormModal({
   onClose,
@@ -156,7 +155,7 @@ export default function OrderFormModal({
   return (
     <Modal title="Checkout" onClose={onClose}>
       {/* Cart summary */}
-      <div className="mb-4 flex flex-col gap-2 rounded-lg border border-zinc-200 p-2 dark:border-zinc-700">
+      <div className="mb-4 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/2 p-2">
         {lines.map((l) => (
           <div key={l.product.id} className="flex items-center gap-3">
             <ProductImage
@@ -164,7 +163,7 @@ export default function OrderFormModal({
               alt={l.product.name}
               className="h-10 w-10 shrink-0 rounded-md object-cover"
             />
-            <div className="min-w-0 flex-1 truncate text-sm text-zinc-800 dark:text-zinc-200">
+            <div className="min-w-0 flex-1 truncate text-sm text-zinc-200">
               {l.product.name}
               <span className="text-zinc-400"> × {l.quantity}</span>
             </div>
@@ -178,9 +177,9 @@ export default function OrderFormModal({
             )}
           </div>
         ))}
-        <div className="flex justify-between border-t border-zinc-200 pt-2 text-sm font-medium text-zinc-900 dark:border-zinc-700 dark:text-zinc-100">
+        <div className="flex justify-between border-t border-white/10 pt-2 text-sm font-medium text-zinc-100">
           <span>Subtotal (estimated)</span>
-          <span>{formatAmount(subtotal, currency)}</span>
+          <span className="text-glow-cyan">{formatAmount(subtotal, currency)}</span>
         </div>
       </div>
 
@@ -329,7 +328,7 @@ export default function OrderFormModal({
               type="checkbox"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
-              className="h-4 w-4 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
+              className="h-4 w-4 rounded border-white/20 bg-transparent text-cyan-400 focus:ring-cyan-400"
             />
             Send anonymously
           </label>
@@ -348,7 +347,7 @@ export default function OrderFormModal({
         </label>
 
         {error && (
-          <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
+          <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
             {error}
           </div>
         )}
@@ -357,14 +356,14 @@ export default function OrderFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="rounded-lg border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-zinc-100"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting || lines.length === 0}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:disabled:bg-zinc-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-4 py-2 text-sm font-semibold text-[#05070e] shadow-[0_0_16px_-4px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

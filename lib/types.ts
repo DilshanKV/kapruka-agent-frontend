@@ -130,6 +130,7 @@ export interface ChatMessage {
   text: string; // user text, or assistant `reply`
   components?: Component[]; // assistant only
   error?: boolean; // assistant error bubble
+  createdAt?: number; // epoch ms, stamped when appended
 }
 
 /** A stored conversation (chat history entry). */

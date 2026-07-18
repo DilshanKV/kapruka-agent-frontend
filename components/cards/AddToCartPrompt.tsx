@@ -18,8 +18,8 @@ export default function AddToCartPrompt({ items }: { items: ProductCard[] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-      <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+    <div className="hud-panel glow-cyan flex flex-col gap-2 rounded-xl p-3">
+      <div className="flex items-center gap-1.5 text-sm font-medium text-cyan-300">
         <Check className="h-4 w-4" />
         Added to your cart
       </div>
@@ -32,11 +32,11 @@ export default function AddToCartPrompt({ items }: { items: ProductCard[] }) {
               alt={item.name}
               className="h-9 w-9 shrink-0 rounded-md object-cover"
             />
-            <span className="min-w-0 flex-1 truncate text-sm text-zinc-800 dark:text-zinc-200">
+            <span className="min-w-0 flex-1 truncate text-sm text-zinc-200">
               {item.name}
             </span>
             {item.price && (
-              <span className="shrink-0 text-sm text-zinc-500">
+              <span className="shrink-0 text-sm text-zinc-400">
                 {formatMoney(item.price)}
               </span>
             )}
@@ -47,7 +47,7 @@ export default function AddToCartPrompt({ items }: { items: ProductCard[] }) {
       <button
         type="button"
         onClick={openCart}
-        className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+        className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-cyan-400/50 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-300 transition-colors hover:bg-cyan-400/15"
       >
         <ShoppingCart className="h-3.5 w-3.5" />
         View cart

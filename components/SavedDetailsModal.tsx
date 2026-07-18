@@ -13,9 +13,8 @@ const LOCATION_TYPES: DeliveryLocationType[] = [
   "other",
 ];
 
-const labelCls = "text-xs font-medium text-zinc-600 dark:text-zinc-300";
-const inputCls =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100";
+const labelCls = "text-xs font-medium text-zinc-400";
+const inputCls = "hud-input";
 
 type Draft = Omit<SavedDetail, "id"> & { id?: string };
 
@@ -58,10 +57,10 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
               {entries.map((e) => (
                 <li
                   key={e.id}
-                  className="flex items-start justify-between gap-3 rounded-lg border border-zinc-200 p-3 dark:border-zinc-700"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/2 p-3 transition-colors hover:border-cyan-400/40"
                 >
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <div className="text-sm font-medium text-zinc-100">
                       {e.label || e.recipient.name}
                     </div>
                     <div className="truncate text-xs text-zinc-500">
@@ -76,7 +75,7 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
                       type="button"
                       onClick={() => setDraft(e)}
                       aria-label="Edit"
-                      className="rounded p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
+                      className="rounded p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-cyan-300"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -84,7 +83,7 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
                       type="button"
                       onClick={() => remove(e.id)}
                       aria-label="Delete"
-                      className="rounded p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-red-600 dark:hover:bg-zinc-800"
+                      className="rounded p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-red-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -97,7 +96,7 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
           <button
             type="button"
             onClick={() => setDraft({ ...emptyDraft })}
-            className="inline-flex items-center gap-2 self-start rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 self-start rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-3 py-2 text-sm font-medium text-[#05070e] shadow-[0_0_16px_-4px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90"
           >
             <Plus className="h-4 w-4" />
             Add new
@@ -108,7 +107,7 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
           <button
             type="button"
             onClick={() => setDraft(null)}
-            className="inline-flex items-center gap-1 self-start text-xs font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+            className="inline-flex items-center gap-1 self-start text-xs font-medium text-zinc-400 transition-colors hover:text-cyan-300"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back
@@ -285,13 +284,13 @@ export default function SavedDetailsModal({ onClose }: { onClose: () => void }) 
             <button
               type="button"
               onClick={() => setDraft(null)}
-              className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="rounded-lg border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-zinc-100"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-4 py-2 text-sm font-semibold text-[#05070e] shadow-[0_0_16px_-4px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90"
             >
               Save
             </button>

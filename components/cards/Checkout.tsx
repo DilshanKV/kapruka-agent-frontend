@@ -20,24 +20,23 @@ export default function Checkout({
   ];
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 dark:border-emerald-700 dark:bg-emerald-950/40">
-      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+    <div className="hud-panel glow-cyan flex flex-col gap-3 rounded-xl p-4">
+      <div className="text-glow-cyan text-sm font-semibold">
         Order ready for payment
       </div>
 
       <div className="flex flex-col gap-1 text-sm">
         {rows.map((r) => (
-          <div
-            key={r.label}
-            className="flex justify-between text-zinc-600 dark:text-zinc-300"
-          >
+          <div key={r.label} className="flex justify-between text-zinc-400">
             <span>{r.label}</span>
             <span>{formatAmount(r.value, summary.currency)}</span>
           </div>
         ))}
-        <div className="mt-1 flex justify-between border-t border-emerald-200 pt-2 text-base font-bold text-zinc-900 dark:border-emerald-800 dark:text-zinc-50">
+        <div className="mt-1 flex justify-between border-t border-white/10 pt-2 text-base font-bold text-zinc-50">
           <span>Total</span>
-          <span>{formatAmount(summary.grand_total, summary.currency)}</span>
+          <span className="text-glow-cyan">
+            {formatAmount(summary.grand_total, summary.currency)}
+          </span>
         </div>
       </div>
 
@@ -45,13 +44,13 @@ export default function Checkout({
         href={checkout_url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+        className="inline-flex items-center justify-center gap-2 rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-4 py-2.5 text-sm font-semibold text-[#05070e] shadow-[0_0_20px_-4px_rgba(34,211,238,0.75)] transition-opacity hover:opacity-90"
       >
         <CreditCard className="h-4 w-4" />
         Pay now
       </a>
 
-      <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="flex items-center justify-between text-xs text-zinc-500">
         <span>Ref: {order_ref}</span>
         <span className="inline-flex items-center gap-1">
           <Clock className="h-3.5 w-3.5" />

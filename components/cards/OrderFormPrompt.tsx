@@ -12,14 +12,12 @@ export default function OrderFormPrompt() {
   const { openCheckout } = useChatActions();
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-      <span className="text-sm text-zinc-700 dark:text-zinc-300">
-        Complete your order below.
-      </span>
+    <div className="hud-panel glow-cyan flex items-center justify-between gap-3 rounded-xl p-3">
+      <span className="text-sm text-zinc-300">Complete your order below.</span>
       <button
         type="button"
         onClick={openCheckout}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-linear-to-br from-cyan-400 to-teal-500 px-3 py-2 text-xs font-medium text-[#05070e] shadow-[0_0_14px_-4px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90"
       >
         <ShoppingCart className="h-3.5 w-3.5" />
         Checkout

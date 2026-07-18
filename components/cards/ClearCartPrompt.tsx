@@ -9,8 +9,8 @@ import { Trash2 } from "lucide-react";
  */
 export default function ClearCartPrompt() {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white p-3 text-sm text-zinc-600 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-      <Trash2 className="h-4 w-4 text-zinc-400" />
+    <div className="hud-panel flex items-center gap-2 rounded-xl border border-white/10 p-3 text-sm text-zinc-300">
+      <Trash2 className="h-4 w-4 text-zinc-500" />
       Your cart has been cleared.
     </div>
   );

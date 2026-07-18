@@ -159,7 +159,7 @@ function ChatWindowInner() {
 
   return (
     <ChatActionsProvider value={actions}>
-      <div className="flex h-full w-full">
+      <div className="hud-bg flex h-full w-full text-zinc-100">
         <Sidebar
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -171,8 +171,8 @@ function ChatWindowInner() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Header */}
-          <header className="border-b border-zinc-200 dark:border-zinc-800">
-            <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-3">
+          <header className="sticky top-0 z-10 backdrop-blur-md">
+            <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -182,10 +182,6 @@ function ChatWindowInner() {
                 >
                   <Menu className="h-5 w-5" />
                 </button>
-                <Sparkles className="h-5 w-5 text-emerald-600" />
-                <h1 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  Kapruka Assistant
-                </h1>
               </div>
               <div className="flex items-center gap-2">
                 {ttsSupported && (
@@ -197,10 +193,10 @@ function ChatWindowInner() {
                     }}
                     aria-label={ttsOn ? "Turn off voice replies" : "Turn on voice replies"}
                     aria-pressed={ttsOn}
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                       ttsOn
-                        ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
-                        : "border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        ? "glow-cyan text-cyan-300"
+                        : "border border-white/10 text-zinc-400 hover:text-cyan-300"
                     }`}
                   >
                     {ttsOn ? (
@@ -214,11 +210,11 @@ function ChatWindowInner() {
                   type="button"
                   onClick={openCart}
                   aria-label="Open cart"
-                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-zinc-300 transition-colors hover:text-cyan-300 hover:glow-cyan"
                 >
                   <ShoppingCart className="h-4 w-4" />
                   {count > 0 && (
-                    <span className="absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-semibold text-white">
+                    <span className="absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-semibold text-[#05070e] shadow-[0_0_10px_rgba(34,211,238,0.8)]">
                       {count}
                     </span>
                   )}
@@ -232,9 +228,11 @@ function ChatWindowInner() {
             <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 pt-6 pb-20">
               {messages.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-                  <div className="flex flex-col items-center gap-2">
-                    <Sparkles className="h-10 w-10 text-emerald-500" />
-                    <p className="text-lg font-medium text-zinc-700 dark:text-zinc-200">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300 glow-cyan">
+                      <Sparkles className="h-8 w-8 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                    </div>
+                    <p className="text-lg font-medium text-zinc-100">
                       How can I help you shop today?
                     </p>
                     <p className="text-sm text-zinc-400">
@@ -247,7 +245,7 @@ function ChatWindowInner() {
                         key={s}
                         type="button"
                         onClick={() => sendMessage(s)}
-                        className="rounded-full border border-zinc-300 px-3 py-1.5 text-xs text-zinc-600 transition-colors hover:border-emerald-500 hover:text-emerald-700 dark:border-zinc-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+                        className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
                       >
                         {s}
                       </button>
@@ -266,11 +264,14 @@ function ChatWindowInner() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-zinc-200 dark:border-zinc-800">
+          <div className="px-4 pb-5 pt-1 sm:px-6">
             <form
               onSubmit={onSubmit}
-              className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-3"
+              className="hud-panel glow-cyan mx-auto flex w-full max-w-3xl items-center gap-2 rounded-2xl p-1.5 focus-within:shadow-[0_0_26px_-6px_rgba(34,211,238,0.75)]"
             >
+              <span className="ml-1.5 hidden text-cyan-400/80 sm:inline">
+                <Sparkles className="h-4 w-4" />
+              </span>
               {micSupported && (
                 <button
                   type="button"
@@ -278,10 +279,10 @@ function ChatWindowInner() {
                   disabled={loading}
                   aria-label={listening ? "Stop listening" : "Speak"}
                   aria-pressed={listening}
-                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     listening
-                      ? "animate-pulse border-red-500 bg-red-50 text-red-600 dark:border-red-700 dark:bg-red-950/40 dark:text-red-400"
-                      : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      ? "animate-pulse bg-red-500/20 text-red-400"
+                      : "text-zinc-400 hover:text-cyan-300"
                   }`}
                 >
                   <Mic className="h-4 w-4" />
@@ -292,12 +293,12 @@ function ChatWindowInner() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={listening ? "Listening…" : "Type a message…"}
-                className="flex-1 rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100"
+                className="flex-1 bg-transparent px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:disabled:bg-zinc-700"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-cyan-400 to-teal-500 text-[#05070e] shadow-[0_0_16px_-2px_rgba(34,211,238,0.7)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
                 aria-label="Send"
               >
                 <Send className="h-4 w-4" />

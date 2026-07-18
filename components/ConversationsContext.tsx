@@ -70,9 +70,13 @@ function reducer(state: State, action: Action): State {
         const isFirstUser =
           action.msg.role === "user" &&
           !c.messages.some((m) => m.role === "user");
+        const stamped = {
+          ...action.msg,
+          createdAt: action.msg.createdAt ?? Date.now(),
+        };
         return {
           ...c,
-          messages: [...c.messages, action.msg],
+          messages: [...c.messages, stamped],
           title: isFirstUser ? titleFrom(action.msg.text) : c.title,
           updatedAt: Date.now(),
         };

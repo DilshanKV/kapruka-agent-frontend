@@ -41,14 +41,12 @@ export default function OrderStatus({
     "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+    <div className="hud-panel glow-cyan flex flex-col gap-4 rounded-xl p-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Package className="h-5 w-5 text-zinc-500" />
-          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-            #{order_number}
-          </span>
+          <Package className="h-5 w-5 text-cyan-400" />
+          <span className="font-semibold text-zinc-100">#{order_number}</span>
         </div>
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-medium ${pill}`}
@@ -104,10 +102,8 @@ export default function OrderStatus({
       )}
 
       {/* Recipient */}
-      <div className="rounded-lg bg-zinc-50 p-3 text-sm text-zinc-600 dark:bg-zinc-800/60 dark:text-zinc-300">
-        <div className="font-medium text-zinc-800 dark:text-zinc-200">
-          {recipient.name}
-        </div>
+      <div className="rounded-lg border border-white/10 bg-white/2 p-3 text-sm text-zinc-400">
+        <div className="font-medium text-zinc-200">{recipient.name}</div>
         <div>{recipient.phone}</div>
         <div>
           {recipient.address}, {recipient.city}
